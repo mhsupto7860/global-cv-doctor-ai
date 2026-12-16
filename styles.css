@@ -52,3 +52,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 20px}
  .lang{align-items:flex-start;flex-direction:column}
  .lang select{width:100%}
 }
+
+.job-label{display:flex;flex-direction:column;gap:5px;margin:18px 0 8px;color:var(--ink);font-size:13px;font-weight:700}
+.job-label span{font-size:11px;font-weight:400;color:var(--muted)}
+#jobDescription{display:block;width:100%;min-height:100px;resize:vertical;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fcfdfb;color:var(--ink);font:13px/1.6 'DM Sans','Noto Sans Bengali',sans-serif}
+#jobDescription:focus-visible{outline:3px solid #1e684e35;outline-offset:2px;border-color:var(--green)}
+@media(max-width:700px){#jobDescription{font-size:16px}.job-label{line-height:1.5}}
