@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);let chosen=null;
 // Add the deployed Cloudflare Worker URL here after backend deployment. Never put an API key here.
-const API_URL = "";
+const API_URL = "https://global-cv-doctor-api.s17217269906.workers.dev";
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function showAIReport(r){
  const items = (v) => Array.isArray(v) && v.length ? v.map(x=>"<li>"+esc(x)+"</li>").join("") : "<li>—</li>";
