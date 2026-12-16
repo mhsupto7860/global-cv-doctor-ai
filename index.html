@@ -24,13 +24,13 @@
 <label class="job-label" for="jobDescription">Job description (optional) <span>For job match & keyword analysis</span></label>
 <textarea id="jobDescription" rows="4" maxlength="8000" placeholder="Paste the job description here for a targeted CV match…"></textarea>
 <button id="analyze" disabled>Check my CV →</button>
-<p class="privacy">Your file is processed in your browser for text extraction. This first version does not store your CV.</p><p id="status" role="status" aria-live="polite"></p>
+<p class="privacy">Your CV file is read in your browser. Extracted text is sent to Google Gemini through a secure server for analysis; the website does not save the uploaded file.</p><p id="status" role="status" aria-live="polite"></p>
 </div>
 <aside class="panel side"><small>WHAT YOU'LL GET</small><h2 id="sideTitle">A clearer path to your next opportunity.</h2>
 <ul><li><b>✎ Writing & grammar</b><span>Language and clarity feedback</span></li><li><b>◎ ATS readiness</b><span>Structure and keyword guidance</span></li><li><b>↗ Improvements</b><span>Practical suggestions</span></li><li><b>★ CV score</b><span>A simple quality overview</span></li></ul>
-<p class="privacy">AI-powered review will be enabled after backend setup.</p></aside>
+<p class="privacy">Get AI feedback on ATS structure, writing, missing sections and job-description keyword match.</p></aside>
 </section>
-<section id="results" class="panel hidden"><small>02 / YOUR REPORT</small><h2 id="reportTitle">Your CV review</h2><div id="report"></div><button id="again" class="secondary">Check another CV</button></section>
+<section id="results" class="panel hidden"><small>02 / YOUR REPORT</small><h2 id="reportTitle">Your CV review</h2><div id="report"></div><button id="downloadReport" class="secondary">Download report as PDF</button><button id="again" class="secondary">Check another CV</button></section>
 </main>
 <footer>Global CV Doctor AI · Free bilingual CV review</footer>
 <script type="module" src="app.js"></script>
