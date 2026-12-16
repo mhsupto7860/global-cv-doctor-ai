@@ -1,27 +1,39 @@
 # Global CV Doctor AI
 
-Free bilingual (English/Bengali) CV checker starter. The static website is hosted on GitHub Pages. A separate Cloudflare Worker can connect Gemini without exposing the API key in browser code.
+A free, bilingual (English/Bengali) CV review and job-matching website. Static frontend is hosted on GitHub Pages; AI analysis runs through a Cloudflare Worker so the Gemini API key stays server-side.
 
-## Website deployment
-The site is configured to publish from the repository's `main` branch. GitHub Pages runs its own `pages build and deployment` workflow after changes are pushed. Check the **Actions** tab for the latest deployment result. When successful, the site URL is:
-https://mhsupto7860.github.io/global-cv-doctor-ai/
+## Current features
 
-## AI backend (optional)
-The current browser app provides a basic local CV structure check. For AI feedback, deploy `worker/worker.js` as a Cloudflare Worker:
-1. Create/sign in to Cloudflare.
-2. Install Wrangler: `npm install -g wrangler`.
-3. In the worker folder run `wrangler login`.
-4. Add the Gemini key as a server-side secret: `wrangler secret put GEMINI_API_KEY`.
-5. Set `ALLOWED_ORIGIN` to `https://mhsupto7860.github.io` in Worker environment variables.
-6. Deploy with `wrangler deploy`.
-7. Copy the Worker URL and set `API_URL` in the top of `app.js` to that URL (without trailing slash).
+- PDF and DOCX text extraction in the browser.
+- Gemini-powered CV review with strengths, issues, suggested rewrites, priority fixes, skills evidence and ATS risks.
+- Deterministic CV audit covering 25+ text-based checks across contact details, sections, content quality, readability, ATS text signals and career evidence.
+- Optional job-description matching with approximate keyword coverage and matched/missing terms.
+- Review of extracted text so users can see what the parser actually read.
+- English and Bengali report language.
+- Print-to-PDF report export.
+- Mobile responsive layout and drag/drop upload.
 
-Never put an API key in `app.js`, HTML or any public repository file. Check Gemini's current free-tier quota, pricing, region eligibility and data-use terms before enabling it. Free usage is not unlimited and provider quotas can change.
+## Deployments
 
-## Privacy and limitations
-- The original CV file is read in the browser; this app does not upload or store the original file.
-- When AI is enabled, extracted CV text is sent to the configured AI provider for analysis. Tell users this clearly and review the provider's data terms.
-- No database or user accounts are included.
-- Image-only/scanned PDFs need OCR and are not supported yet.
-- The score is approximate feedback, not a hiring decision or guaranteed ATS result.
-- Add rate limiting/abuse protection and a privacy policy before promoting the public service.
+Website: https://mhsupto7860.github.io/global-cv-doctor-ai/
+
+Cloudflare Worker: `global-cv-doctor-api`
+
+The website uses the Worker endpoint configured in `app.js`. The Worker uses `GEMINI_API_KEY` as a server-side secret and defaults to `gemini-3.5-flash-lite`. Never place API keys in browser files or commit them to Git.
+
+## Free-tier considerations
+
+The application code and libraries used here are free/open source or have free usage tiers. Gemini API free-tier availability, quotas, model access and regional eligibility are controlled by Google and can change; free usage is not unlimited. The Worker can return a quota error when limits are reached.
+
+## Important limitations
+
+- The CV quality score is an advisory score based on this application's rubric, not an employer ATS score or hiring probability.
+- Job keyword coverage is approximate text matching plus AI interpretation, not proof of skill or eligibility.
+- Text extraction cannot reliably inspect visual columns, tables, font sizes, graphics, headers or footers. Users should visually inspect their original CV.
+- Image-only/scanned PDFs are not yet OCR-processed; they need a text-based PDF or DOCX.
+- This website does not persist user accounts or uploaded CV files. When AI analysis is used, extracted CV text is sent to Google's Gemini API through the Worker. Review Google's current data-use terms before using sensitive documents.
+- Do not add skills, qualifications, dates or achievements unless they are true.
+
+## Local development
+
+Open the static site with a local web server. The frontend calls the Cloudflare Worker endpoint set in `app.js`. Keep the Gemini API key only in the Cloudflare Worker secret named `GEMINI_API_KEY`.
