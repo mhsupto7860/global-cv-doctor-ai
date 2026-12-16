@@ -55,7 +55,8 @@ function auditCV(raw, jobText="") {
 }
 
 function showAIReport(r, raw=""){
- const bn=reportLang==="bn";\n const audit=auditCV(raw,$("jobDescription")?.value||"");
+ const bn=reportLang==="bn";
+ const audit=auditCV(raw,$("jobDescription")?.value||"");
  const list=(values)=>Array.isArray(values)&&values.length?values.map(x=>"<li>"+esc(typeof x==="string"?x:(x?.text||x?.suggestion||JSON.stringify(x)))+"</li>").join(""):"<li>"+(bn?"তথ্য পাওয়া যায়নি":"Not provided")+"</li>";
  const score=Math.max(0,Math.min(100,Math.round(Number(r.score)||0)));
  const jobValue=Number(r.jobMatch);
