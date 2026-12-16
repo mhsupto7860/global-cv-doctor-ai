@@ -2,6 +2,58 @@ const $=id=>document.getElementById(id);let chosen=null;
 // Add the deployed Cloudflare Worker URL here after backend deployment. Never put an API key here.
 const API_URL = "https://global-cv-doctor-api.s17217269906.workers.dev";
 const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+function auditCV(raw, jobText="") {
+ const s=String(raw||""), low=s.toLowerCase(), words=s.trim().split(/\s+/).filter(Boolean), tests=[];
+ const add=(group,label,ok,detail,weight=1)=>tests.push({group,label,status:ok?"pass":"review",detail,weight});
+ const email=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(s), phone=/(?:\+?\d[\d\s().-]{7,}\d)/.test(s);
+ const linkedin=/linkedin\.com\//i.test(s), github=/github\.com\//i.test(s);
+ add("Contact","Professional email",email,email?"Email detected.":"No recognizable email detected.",2);
+ add("Contact","Phone number",phone,phone?"Phone-like number detected.":"No phone-like number detected.",2);
+ add("Contact","LinkedIn profile",linkedin,linkedin?"LinkedIn URL detected.":"Add a LinkedIn URL if relevant.",1);
+ add("Contact","Portfolio / GitHub",github||/portfolio|website|behance\.net/i.test(s),"Portfolio or GitHub link "+((github||/portfolio|website|behance\.net/i.test(s))?"detected.":"not detected."),1);
+ const headings={summary:/professional summary|profile|career summary|career objective|objective|সারাংশ|ক্যারিয়ার লক্ষ্য/i,experience:/work experience|professional experience|employment history|experience|কর্ম অভিজ্ঞতা|অভিজ্ঞতা/i,education:/education|academic qualification|educational background|শিক্ষাগত যোগ্যতা/i,skills:/skills|technical skills|core competencies|দক্ষতা/i,projects:/projects|project experience|প্রজেক্ট|প্রকল্প/i,certs:/certifications|certificates|training|প্রশিক্ষণ|সার্টিফিকেট/i};
+ for(const [k,re] of Object.entries(headings)) add("Structure",k[0].toUpperCase()+k.slice(1)+" section",re.test(s),re.test(s)?"Recognizable section heading found.":"No clear heading detected; add only if relevant.",k==="experience"?1:2);
+ const years=(s.match(/\b(?:19|20)\d{2}\b/g)||[]).length;
+ add("Structure","Dates / years",years>0,years?years+" year references detected.":"No clear year detected.",1);
+ add("Structure","Readable text length",words.length>=180&&words.length<=1100,words.length+" extracted words; suitable length depends on career stage and country.",2);
+ add("Structure","Standard section labels",Object.values(headings).filter(re=>re.test(s)).length>=3,"Detected "+Object.values(headings).filter(re=>re.test(s)).length+" common section headings.",2);
+ const bullets=(s.match(/(?:^|\n)\s*(?:[•●▪*-]|\d+[.)])\s+/gm)||[]).length;
+ add("Content","Scannable bullet points",bullets>=3,bullets+" bullet-style lines detected.",1);
+ const action=/\b(led|built|created|developed|managed|improved|increased|reduced|delivered|designed|launched|organized|implemented|analyzed|supported|প্রস্তুত|পরিচালনা|উন্নয়ন)\b/i.test(s);
+ add("Content","Action-oriented verbs",action,action?"Action-oriented verbs detected.":"Use specific action verbs where truthful.",1);
+ const quantified=/(?:\b\d+(?:\.\d+)?\s?%|\b\d+[+]?(?:\s+(?:users|clients|customers|projects|people|months|years|days))?)/i.test(s);
+ add("Content","Measurable outcomes",quantified,quantified?"Quantified outcomes detected.":"Add truthful measurable outcomes where possible.",2);
+ const firstPerson=/\b(I|me|my|we|our)\b/i.test(s);
+ add("Content","First-person wording",!firstPerson,firstPerson?"First-person pronouns appear; concise resume fragments are often stronger.":"First-person pronouns are not prominent.",1);
+ const refs=/references available upon request|reference:/i.test(s);
+ add("Content","Reference statement",!refs,refs?"A reference statement appears; references can usually be shared separately.":"No unnecessary reference statement detected.",1);
+ const declaration=/declaration|I hereby declare/i.test(s);
+ add("Content","Declaration statement",!declaration,declaration?"A declaration appears; often unnecessary on international resumes.":"No declaration statement detected.",1);
+ const cliches=(s.match(/\b(responsible for|hardworking|team player|detail oriented|results-driven)\b/gi)||[]).length;
+ add("Content","Generic phrases",cliches===0,cliches+" common generic phrases detected.",1);
+ add("Readability","Length and concision",words.length<=1000,words.length>1000?"Consider removing repetition and unrelated details.":"No unusually high word count detected.",1);
+ const emails=(s.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[]).length;
+ add("Readability","Contact consistency",emails<=1,emails>1?"Multiple email addresses found; keep one professional contact.":"No multiple-email issue detected.",1);
+ add("ATS text","Text extraction",words.length>=80,"Extracted "+words.length+" words; this does not verify every ATS parser.",2);
+ add("ATS text","Standard headings",Object.values(headings).filter(re=>re.test(s)).length>=3,"Common headings improve predictable parsing.",2);
+ add("ATS text","Visual layout inspection",false,"Text extraction cannot reliably inspect columns, tables, graphics, headers or footers. Visually inspect the original.",1);
+ add("ATS text","Scanned PDF risk",words.length>=120,"Low extracted text may indicate a scanned PDF; OCR may be needed.",1);
+ add("Career fit","Experience or project evidence",headings.experience.test(s)||headings.projects.test(s),"Freshers are not penalized for no job history; projects, internships or coursework can show evidence.",2);
+ add("Career fit","Training / certifications",headings.certs.test(s),"Include relevant training or certifications only.",1);
+ add("Career fit","Skills section",headings.skills.test(s),"List skills relevant to the role and that you can demonstrate.",2);
+ const job=String(jobText||"").toLowerCase();let matched=[],missing=[];
+ if(job){
+  const stop=new Set(["the","and","for","with","you","your","our","are","will","this","that","from","have","has","who","what","their","they","about","into","years","year","work","role","team","job","all","can","not","but","per","etc","able","must","should","required","preferred","skills","experience","knowledge","strong","good"]);
+  const phrases=(job.match(/\b(?:project management|customer service|data analysis|microsoft office|problem solving|communication skills|quality assurance|financial reporting|digital marketing|social media|sql|python|javascript|excel|power bi|leadership|salesforce|accounting|budgeting|research|teaching|negotiation|teamwork)\b/gi)||[]).map(x=>x.toLowerCase());
+  const tokens=(job.match(/[a-z][a-z+#.-]{2,}/g)||[]).filter(x=>!stop.has(x));
+  const terms=[...new Set([...phrases,...tokens])].slice(0,45);
+  for(const term of terms)(low.includes(term)?matched:missing).push(term);
+ }
+ const total=tests.reduce((a,t)=>a+t.weight,0),earned=tests.filter(t=>t.status==="pass").reduce((a,t)=>a+t.weight,0);
+ return {checks:tests,score:Math.round(earned/total*100),wordCount:words.length,bulletCount:bullets,matched,missing,jobScore:job?Math.round(matched.length/Math.max(1,matched.length+missing.length)*100):null};
+}
+
 function showAIReport(r, raw=""){
  const bn=reportLang==="bn";\n const audit=auditCV(raw,$("jobDescription")?.value||"");
  const list=(values)=>Array.isArray(values)&&values.length?values.map(x=>"<li>"+esc(typeof x==="string"?x:(x?.text||x?.suggestion||JSON.stringify(x)))+"</li>").join(""):"<li>"+(bn?"তথ্য পাওয়া যায়নি":"Not provided")+"</li>";
