@@ -112,3 +112,18 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 20px}
 .parsed-preview summary{font-size:12px;font-weight:700;cursor:pointer;color:var(--green)}
 .parsed-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;padding:12px;background:#f4f7f1;border-radius:8px;font:11px/1.6 monospace}
 @media(max-width:700px){.audit-panel{padding:14px}.audit-groups{grid-template-columns:1fr}.audit-head h3{font-size:15px}.audit-head>strong{font-size:24px}}
+
+.fix-step{padding:12px 0;border-bottom:1px solid var(--line)}
+.fix-step:last-child{border-bottom:0}
+.fix-step>b{font-size:13px;display:inline}
+.fix-step>p{margin:7px 0 0;color:#59675e;font-size:13px;line-height:1.7}
+.fix-priority{display:inline-block;margin-left:8px;padding:3px 7px;border-radius:5px;background:#fff2d9;color:#8b5d08;font-size:10px;font-weight:700;text-transform:uppercase}
+.rewrite-example{padding:13px 0;border-bottom:1px solid var(--line)}
+.rewrite-example:last-child{border-bottom:0}
+.rewrite-example>b{font-size:13px}
+.rewrite-before,.rewrite-after{margin-top:9px;padding:10px 12px;border-radius:8px}
+.rewrite-before{background:#fff5f3;border:1px solid #f0dfda}
+.rewrite-after{background:#eff7ef;border:1px solid #dceadd}
+.rewrite-before small,.rewrite-after small{font-size:10px;font-weight:800;letter-spacing:.7px;color:var(--muted)}
+.rewrite-before p,.rewrite-after p{margin:5px 0 0;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.rewrite-reason{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.6}
