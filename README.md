@@ -27,10 +27,10 @@ The application code and libraries used here are free/open source or have free u
 
 ## Important limitations
 
-- The CV quality score is an advisory score based on this application's rubric, not an employer ATS score or hiring probability.
+- AI CV score, deterministic audit score and ATS text score are advisory rubrics—not an employer ATS score, hiring probability or guarantee. ATS text score covers extracted text signals only; it cannot verify visual layout.
 - Job keyword coverage is approximate text matching plus AI interpretation, not proof of skill or eligibility.
 - Text extraction cannot reliably inspect visual columns, tables, font sizes, graphics, headers or footers. Users should visually inspect their original CV.
-- Image-only/scanned PDFs are not yet OCR-processed; they need a text-based PDF or DOCX.
+- Image-only/scanned PDFs trigger in-browser OCR for up to four pages using English and Bengali language data; OCR accuracy and browser performance can vary.
 - This website does not persist user accounts or uploaded CV files. When AI analysis is used, extracted CV text is sent to Google's Gemini API through the Worker. Review Google's current data-use terms before using sensitive documents.
 - Do not add skills, qualifications, dates or achievements unless they are true.
 
