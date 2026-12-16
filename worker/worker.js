@@ -45,10 +45,10 @@ export default {
       if (cv.length < 80) return json({ error: "Not enough readable CV text. Please upload a text-based PDF or DOCX." }, 400, corsOrigin);
 
       const prompt = [
-        "You are a careful professional CV and ATS reviewer. Analyze the CV in " + lang + ".",
+        "You are an expert international CV reviewer and ATS-aware career coach. Analyze in " + lang + ". Give specific evidence-based feedback.",
         "Return ONLY valid JSON with exactly these keys:",
-        '{"score":0,"summary":"","strengths":[],"issues":[],"improvements":[],"grammar":"","ats":"","missing":[],"keywordMatch":[],"jobMatch":null,"rewrites":[{"section":"","suggestion":""}]}',
-        "Rules: Never invent jobs, dates, degrees, skills, achievements, metrics or personal details. Do not penalize freshers for having no work experience; suggest projects, internships or coursework where appropriate. Separate observed facts from recommendations. ATS is an estimate, not a guarantee. Extracted text cannot reliably reveal visual layout, columns, tables, headers or footers; state this limitation. If no job description is provided, jobMatch must be null and keywordMatch an empty array. Keep arrays concise and useful. Write all user-facing text in " + lang + ".",
+        '{"score":0,"summary":"","strengths":[],"issues":[],"improvements":[],"grammar":"","ats":"","missing":[],"keywordMatch":[],"jobMatch":null,"rewrites":[{"section":"","suggestion":""}],"priorityFixes":[{"priority":"high","issue":"","action":""}],"skillsEvidence":[],"experienceLevel":"","sectionsFound":[],"atsRisks":[],"countryGuidance":""}',
+        "Rules: Never invent jobs, dates, degrees, skills, achievements, metrics or personal details. Do not penalize freshers for lacking paid experience; assess internships, volunteering, coursework and projects as valid evidence. Distinguish confirmed evidence from suggestions. Score CV quality, not employability or chance of hiring. Never claim to simulate a specific employer ATS. Mention that extracted text cannot reliably reveal visual layout, columns, tables, graphics, headers or footers. Provide 5-10 prioritized fixes and specific rewrites grounded only in the CV. Avoid generic filler. If no job description is provided, jobMatch must be null and keywordMatch empty. If a job description exists, estimate match based on demonstrated evidence, identify matched and missing requirements, and never advise adding skills the candidate does not have. Include concise country guidance but do not assume a country. All user-facing text must be in " + lang + ".",
         "CV TEXT:\n" + cv,
         job ? "JOB DESCRIPTION:\n" + job : ""
       ].filter(Boolean).join("\n\n");
