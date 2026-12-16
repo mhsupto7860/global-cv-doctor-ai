@@ -1,86 +1,35 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f9fc">
-  <meta name="description" content="Make your next career move with confidence. Get clear, practical CV feedback in English or Bengali with Global CV Doctor AI.">
-  <title>Global CV Doctor AI — A clearer path to your next opportunity</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f7f1">
+<meta name="description" content="Free bilingual CV checker. Upload your resume for clear, practical feedback in English or Bengali.">
+<title>Global CV Doctor AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="#" aria-label="Global CV Doctor AI home"><span class="brand-mark">✳</span><span>CV Doctor <b>AI</b><small>GLOBAL CAREER TOOLS</small></span></a>
-  <nav class="top-nav" aria-label="Main navigation"><a href="#how">How it works</a><a href="#review">CV review</a></nav>
-  <label class="language-select"><span class="sr-only">Choose language</span><select id="uiLang" aria-label="Language"><option value="en">EN · English</option><option value="bn">বাংলা</option></select></label>
-</header>
+<header><a class="brand" href="#" aria-label="Global CV Doctor AI home">✦ CV Doctor <span>AI</span></a><select id="uiLang" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option></select></header>
 <main>
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHAPTER STARTS HERE</div>
-      <h1 id="headline">Make your CV <em>work harder.</em></h1>
-      <p id="sub">Thoughtful, practical feedback to help you present your experience with confidence.</p>
-      <div class="hero-points"><span><i>✓</i> Easy to use</span><span><i>✓</i> English & বাংলা</span><span><i>✓</i> PDF & DOCX</span></div>
-      <a class="text-link" href="#review">Review my CV <span>↓</span></a>
-    </div>
-    <div class="hero-art" aria-label="CV review illustration">
-      <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-      <div class="floating-tag tag-top"><span class="tag-icon">✦</span><span><b>Career-ready</b><small>One step at a time</small></span></div>
-      <div class="resume-card">
-        <div class="resume-top"><span class="resume-avatar">JD</span><span class="resume-lines"><b></b><i></i></span><span class="resume-dots">•••</span></div>
-        <div class="resume-section"><b></b><i></i><i></i><i class="short"></i></div>
-        <div class="resume-section second"><b></b><i></i><i class="short"></i></div>
-        <div class="resume-section third"><b></b><i></i><i></i></div>
-        <div class="resume-check"><span>✓</span> Ready for review</div>
-      </div>
-      <div class="floating-tag tag-bottom"><span class="sparkle">✧</span><span><b>Your potential, clearly presented.</b><small>Build a stronger first impression</small></span></div>
-    </div>
-  </section>
-
-  <section class="trust-strip" aria-label="Product highlights"><div><b>01</b><span>Simple CV upload</span></div><div><b>02</b><span>Clear feedback</span></div><div><b>03</b><span>Practical next steps</span></div><div><b>04</b><span>Made for everyone</span></div></section>
-
-  <section class="section-heading" id="review"><div><div class="eyebrow">START WITH YOUR CV</div><h2 id="uploadTitle">Let’s make your experience shine.</h2><p>Upload your latest CV and get a helpful first review.</p></div><div class="step-pill"><span>STEP 01</span> Upload & review</div></section>
-  <section class="layout">
-    <div class="panel upload-panel">
-      <div class="panel-head"><div><small>YOUR DOCUMENT</small><h3>Upload your resume</h3></div><span class="file-chip">PDF / DOCX</span></div>
-      <label class="drop" id="drop">
-        <input id="file" type="file" accept=".pdf,.docx">
-        <span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16.5v2A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5v-2"/></svg></span>
-        <b id="dropTitle">Choose or drop your CV here</b>
-        <span class="drop-hint">Drag and drop your file, or browse to choose one</span>
-        <strong>Browse files <span>↗</span></strong>
-        <small>PDF or DOCX · Maximum file size 5 MB</small>
-      </label>
-      <p id="filename" class="filename" aria-live="polite"></p>
-      <div class="form-row"><label class="lang" for="reportLang">Report language<select id="reportLang"><option value="en">English</option><option value="bn">বাংলা</option></select></label><span class="secure-note"><span>⌑</span> Private by design</span></div>
-      <button id="analyze" disabled>Review my CV <span>→</span></button>
-      <p class="privacy"><span>ⓘ</span> Your original file is read in your browser for text extraction. This version does not store your CV.</p>
-      <p id="status" role="status" aria-live="polite"></p>
-    </div>
-    <aside class="panel benefits-panel">
-      <div class="benefit-kicker">A BETTER FIRST IMPRESSION</div>
-      <h3 id="sideTitle">A clearer path to your next opportunity.</h3>
-      <p class="benefit-intro">Know what’s working, what needs attention, and where to focus next.</p>
-      <ul class="benefit-list">
-        <li><span class="benefit-icon">Aa</span><span><b>Writing & clarity</b><small>Make your message easier to understand.</small></span></li>
-        <li><span class="benefit-icon">◎</span><span><b>CV structure</b><small>Check the essential sections in your CV.</small></span></li>
-        <li><span class="benefit-icon">↗</span><span><b>Actionable suggestions</b><small>Get practical ideas for your next edit.</small></span></li>
-        <li><span class="benefit-icon">✦</span><span><b>Overall snapshot</b><small>See an approximate starting-point score.</small></span></li>
-      </ul>
-      <div class="benefit-foot"><span>✧</span> A little clarity can move your career forward.</div>
-    </aside>
-  </section>
-
-  <section class="how-section" id="how"><div class="eyebrow">A SIMPLE PROCESS</div><h2>Small steps. Stronger applications.</h2><div class="how-grid"><article><span>01</span><h3>Upload your CV</h3><p>Choose a PDF or DOCX file from your device.</p></article><article><span>02</span><h3>Choose your language</h3><p>Get your review in English or Bengali.</p></article><article><span>03</span><h3>Make your next edit</h3><p>Use the feedback to improve your CV with confidence.</p></article></div></section>
-
-  <section id="results" class="panel results-panel hidden"><div class="eyebrow">YOUR PERSONAL REVIEW</div><h2 id="reportTitle">Your CV review</h2><div id="report"></div><button id="again" class="secondary">Review another CV <span>↻</span></button></section>
-  <section class="closing-note"><span>✳</span><p>Your experience matters. Let’s help it come through clearly.</p></section>
+<section class="hero"><small>YOUR CAREER, CLEARER</small><h1 id="headline">Make your CV <em>stand out.</em></h1><p id="sub">Upload your resume for clear, practical feedback.</p></section>
+<section class="layout">
+<div class="panel"><small>01 / UPLOAD</small><h2 id="uploadTitle">Your resume</h2>
+<label class="drop" id="drop"><input id="file" type="file" accept=".pdf,.docx"><b id="dropTitle">Choose or drop your CV here</b><span>PDF or DOCX · Up to 5 MB</span><strong>Browse files</strong></label>
+<p id="filename" aria-live="polite"></p>
+<label class="lang">Report language <select id="reportLang"><option value="en">English</option><option value="bn">বাংলা</option></select></label>
+<button id="analyze" disabled>Check my CV →</button>
+<p class="privacy">Your file is processed in your browser for text extraction. This first version does not store your CV.</p><p id="status" role="status" aria-live="polite"></p>
+</div>
+<aside class="panel side"><small>WHAT YOU'LL GET</small><h2 id="sideTitle">A clearer path to your next opportunity.</h2>
+<ul><li><b>✎ Writing & grammar</b><span>Language and clarity feedback</span></li><li><b>◎ ATS readiness</b><span>Structure and keyword guidance</span></li><li><b>↗ Improvements</b><span>Practical suggestions</span></li><li><b>★ CV score</b><span>A simple quality overview</span></li></ul>
+<p class="privacy">AI-powered review will be enabled after backend setup.</p></aside>
+</section>
+<section id="results" class="panel hidden"><small>02 / YOUR REPORT</small><h2 id="reportTitle">Your CV review</h2><div id="report"></div><button id="again" class="secondary">Check another CV</button></section>
 </main>
-<footer><a class="footer-brand" href="#">✳ CV Doctor AI</a><span>Global CV Doctor AI · Clearer CVs, stronger possibilities.</span><span class="footer-disclaimer">Helpful guidance, not a hiring decision or guaranteed ATS result.</span></footer>
+<footer>Global CV Doctor AI · Free bilingual CV review</footer>
 <script type="module" src="app.js"></script>
-</body>
-</html>
+</body></html>
