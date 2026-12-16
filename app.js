@@ -74,8 +74,8 @@ function showAIReport(r, raw=""){
   {title:bn?"ভাষা ও ব্যাকরণ":"Writing & grammar",body:"<p>"+esc(r.grammar||"")+"</p>"},
   {title:bn?"চাকরির কীওয়ার্ড":"Job keywords",body:"<ul>"+list(r.keywordMatch)+"</ul>"},
   {title:bn?"যে অংশগুলো যোগ/উন্নত করবেন":"Missing sections",body:"<ul>"+list(r.missing)+"</ul>"},
-  {title:bn?"উন্নত বাক্যের নমুনা":"Suggested rewrites",body:"<ul>"+list(Array.isArray(r.rewrites)?r.rewrites.map(x=>(x.section?x.section+": ":"")+(x.suggestion||"")):[])+"</ul>"},
-  {title:bn?"অগ্রাধিকার অনুযায়ী করণীয়":"Priority action plan",body:"<ul>"+list(Array.isArray(r.priorityFixes)?r.priorityFixes.map(x=>(x.priority?x.priority.toUpperCase()+": ":"")+(x.issue||"")+" — "+(x.action||"")):[])+"</ul>"},
+  {title:bn?"ভুল সংশোধনের নমুনা — আগে ও পরে":"Fix examples — before & after",body:Array.isArray(r.rewrites)&&r.rewrites.length?r.rewrites.map(x=>'<div class="rewrite-example"><b>'+esc(x.section||"CV section")+'</b>'+(x.original?'<div class="rewrite-before"><small>'+(bn?"আগের লেখা":"BEFORE")+'</small><p>'+esc(x.original)+'</p></div>':'')+'<div class="rewrite-after"><small>'+(bn?"সংশোধিত লেখা":"AFTER — suggested version")+'</small><p>'+esc(x.suggestion||"")+'</p></div>'+(x.reason?'<p class="rewrite-reason">'+esc(x.reason)+'</p>':'')+'</div>').join(""):"<p>"+(bn?"AI কোনো নির্দিষ্ট বাক্য সংশোধনের নমুনা দেয়নি।":"No specific rewrite example was returned.")+"</p>"},
+  {title:bn?"ধাপে ধাপে কীভাবে ঠিক করবেন":"How to fix each issue — step by step",body:Array.isArray(r.priorityFixes)&&r.priorityFixes.length?r.priorityFixes.map((x,i)=>'<div class="fix-step"><b>'+(i+1)+'. '+esc(x.issue||"Improvement")+'</b><span class="fix-priority">'+esc(x.priority||"recommended")+'</span><p>'+esc(x.action||"")+'</p></div>').join(""):"<p>"+(bn?"নির্দিষ্ট করণীয় পাওয়া যায়নি।":"No priority fixes were returned.")+"</p>"},
   {title:bn?"দক্ষতার প্রমাণ":"Skills evidence",body:"<ul>"+list(r.skillsEvidence)+"</ul>"},
   {title:bn?"ATS ঝুঁকি":"ATS parsing risks",body:"<ul>"+list(r.atsRisks)+"</ul>"},
   {title:bn?"ক্যারিয়ার পর্যায়":"Experience level",body:"<p>"+esc(r.experienceLevel||"Not determined")+"</p><p>"+esc(r.countryGuidance||"")+"</p>"}
