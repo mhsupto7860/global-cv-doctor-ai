@@ -3,7 +3,7 @@
 Free bilingual (English/Bengali) CV checker starter. The static website is hosted on GitHub Pages. A separate Cloudflare Worker can connect Gemini without exposing the API key in browser code.
 
 ## Website deployment
-A GitHub Actions workflow is included at `.github/workflows/pages.yml`. It publishes the repository root to GitHub Pages on each push to `main`. Check the **Actions** tab for the deployment result. When successful, the site URL is:
+The site is configured to publish from the repository's `main` branch. GitHub Pages runs its own `pages build and deployment` workflow after changes are pushed. Check the **Actions** tab for the latest deployment result. When successful, the site URL is:
 https://mhsupto7860.github.io/global-cv-doctor-ai/
 
 ## AI backend (optional)
