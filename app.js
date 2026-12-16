@@ -74,7 +74,11 @@ function showAIReport(r, raw=""){
   {title:bn?"ভাষা ও ব্যাকরণ":"Writing & grammar",body:"<p>"+esc(r.grammar||"")+"</p>"},
   {title:bn?"চাকরির কীওয়ার্ড":"Job keywords",body:"<ul>"+list(r.keywordMatch)+"</ul>"},
   {title:bn?"যে অংশগুলো যোগ/উন্নত করবেন":"Missing sections",body:"<ul>"+list(r.missing)+"</ul>"},
-  {title:bn?"উন্নত বাক্যের নমুনা":"Suggested rewrites",body:"<ul>"+list(Array.isArray(r.rewrites)?r.rewrites.map(x=>(x.section?x.section+": ":"")+(x.suggestion||"")):[])+"</ul>"}
+  {title:bn?"উন্নত বাক্যের নমুনা":"Suggested rewrites",body:"<ul>"+list(Array.isArray(r.rewrites)?r.rewrites.map(x=>(x.section?x.section+": ":"")+(x.suggestion||"")):[])+"</ul>"},
+  {title:bn?"অগ্রাধিকার অনুযায়ী করণীয়":"Priority action plan",body:"<ul>"+list(Array.isArray(r.priorityFixes)?r.priorityFixes.map(x=>(x.priority?x.priority.toUpperCase()+": ":"")+(x.issue||"")+" — "+(x.action||"")):[])+"</ul>"},
+  {title:bn?"দক্ষতার প্রমাণ":"Skills evidence",body:"<ul>"+list(r.skillsEvidence)+"</ul>"},
+  {title:bn?"ATS ঝুঁকি":"ATS parsing risks",body:"<ul>"+list(r.atsRisks)+"</ul>"},
+  {title:bn?"ক্যারিয়ার পর্যায়":"Experience level",body:"<p>"+esc(r.experienceLevel||"Not determined")+"</p><p>"+esc(r.countryGuidance||"")+"</p>"}
  ];
  $("report").innerHTML=auditHtml+scoreCard+(jobCard?'<div class="metrics-grid">'+jobCard+'</div>':"")+'<div class="report-grid">'+cards.map((c,i)=>'<article class="'+(i===0?"summary-card":"")+'"><h3>'+c.title+'</h3>'+c.body+'</article>').join("")+'</div><p class="privacy">'+(bn?"গোপনীয়তা: বিশ্লেষণের জন্য CV-এর লেখা AI সার্ভারে পাঠানো হয়; ওয়েবসাইটে আপলোড করা ফাইল সংরক্ষণ করা হয় না।":"Privacy: extracted CV text is sent to the AI service for analysis; the uploaded file is not stored by this website.")+'</p>';
  $("results").classList.remove("hidden"); $("results").scrollIntoView({behavior:"smooth"});
